@@ -48,6 +48,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.swiperefreshlayout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -63,4 +64,13 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     kapt("androidx.room:room-compiler:2.8.4")
+
+    // RecyclerView
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+// CardView
+    implementation("androidx.cardview:cardview:1.0.0")
+// Progress Bar (Circular)
+    implementation("com.mikhaellopez:circularprogressbar:3.1.0")
+
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 }
