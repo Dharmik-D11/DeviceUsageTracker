@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Device Usage Tracker</string>
+    <string name="app_logo_title">Device Usage Tracker</string>
+    <string name="permission_description">To track app usage and help manage screen time, we need permission to access usage statistics. This helps us show you how much time you spend on different apps.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_required_message">Usage access permission is required to track app usage. Please grant the permission to continue.</string>
+    <string name="ok">OK</string>
+</resources>
