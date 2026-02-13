@@ -5,7 +5,9 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.deviceusagetracker.R
 import com.example.deviceusagetracker.databinding.ActivityDashboardBinding
+import com.example.deviceusagetracker.ui.categorydetail.CategoryDetailFragment
 import com.example.deviceusagetracker.ui.dashboard.adapter.CategoryDashboardAdapter
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -25,17 +27,19 @@ class DashboardActivity : AppCompatActivity() {
         setupRecyclerView()
         setupSwipeRefresh()
         setupObservers()
+
     }
 
     private fun setupToolbar() {
         setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(false)
     }
 
     private fun setupRecyclerView() {
         adapter = CategoryDashboardAdapter(
             onViewDetailsClick = { categoryUsage ->
-                // Navigate to Category Detail Screen (Next step)
-                showComingSoon("Category Details")
+                // Navigate to Category Detail
+                openCategoryDetailFragment(categoryUsage.category)
             },
             onManageLimitsClick = { categoryUsage ->
                 // Navigate to Screen Time Settings (Next step)
@@ -45,6 +49,22 @@ class DashboardActivity : AppCompatActivity() {
 
         binding.rvCategories.layoutManager = LinearLayoutManager(this)
         binding.rvCategories.adapter = adapter
+    }
+
+    private fun openCategoryDetailFragment(category: com.example.deviceusagetracker.data.model.AppCategory) {
+        // Hide the SwipeRefreshLayout content and show fragment
+        val fragment = CategoryDetailFragment.newInstance(category)
+
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.container, fragment)
+            .addToBackStack("CategoryDetail")
+            .commit()
     }
 
     private fun setupSwipeRefresh() {
@@ -92,11 +112,18 @@ class DashboardActivity : AppCompatActivity() {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
     }
 
+
+
     private fun showComingSoon(feature: String) {
         MaterialAlertDialogBuilder(this)
             .setTitle(feature)
             .setMessage("This feature will be implemented in the next screen.")
             .setPositiveButton("OK", null)
             .show()
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
     }
 }

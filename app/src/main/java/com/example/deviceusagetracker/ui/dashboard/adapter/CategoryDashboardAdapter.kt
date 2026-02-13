@@ -67,14 +67,17 @@ class CategoryDashboardAdapter(
                         tvStatusBadge.text = "● OK"
                         tvStatusBadge.setTextColor(android.graphics.Color.parseColor("#4CAF50")) // Green
                     }
+
                     LimitStatus.WARNING -> {
                         tvStatusBadge.text = "⚠ Warning"
                         tvStatusBadge.setTextColor(android.graphics.Color.parseColor("#FF9800")) // Orange
                     }
+
                     LimitStatus.EXCEEDED -> {
                         tvStatusBadge.text = "● Exceeded"
                         tvStatusBadge.setTextColor(android.graphics.Color.parseColor("#F44336")) // Red
                     }
+
                     LimitStatus.NO_LIMIT -> {
                         tvStatusBadge.text = "○ No Limit"
                         tvStatusBadge.setTextColor(android.graphics.Color.parseColor("#9E9E9E")) // Gray

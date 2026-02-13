@@ -6,4 +6,6 @@
     <string name="permission_required">Permission Required</string>
     <string name="permission_required_message">Usage access permission is required to track app usage. Please grant the permission to continue.</string>
     <string name="ok">OK</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
